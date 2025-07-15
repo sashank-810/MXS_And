@@ -420,7 +420,7 @@ class LoggingConfig:
     # The W&B project name for this training run.
     wandb_project: str = "train_rl"
     # A specific name for this run on W&B.
-    wandb_run_name: str = "Qwen2.5-7B-Instruct"
+    wandb_run_name: str = "MathTutor-7B"
     # The W&B entity (username or team) to log to.
     wandb_entity: Optional[str] = None
     # A group name to organize runs on W&B.
@@ -430,7 +430,7 @@ class LoggingConfig:
     # The directory where model checkpoints will be saved.
     save_dir: str = "checkpoints"
     # The frequency (in training steps) at which to save checkpoints.
-    save_steps: int = 10
+    save_steps: int = 100
 
 
 @dataclass

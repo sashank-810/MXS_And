@@ -23,7 +23,7 @@ Versions:
     - 15-Jul-2025 (Version 1.0): Initial Implementation and documentation.
 """
 from datasets import load_dataset, Dataset, concatenate_datasets
-from config.train_rl_model import DatasetConfig
+from config.train_sft_model import DatasetConfig
 
 
 def load_datasets(cfg: DatasetConfig, seed: int) -> Dataset:

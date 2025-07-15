@@ -70,12 +70,12 @@ if ! printf '%s\n' "${ACCELERATE_ARGS[@]}" | grep -q -- '--config_file'; then
 fi
 
 #-----------------------------------------
-# Start the VLLM server, ./start_vllm_server.sh "${SERVER_ARGS[@]}" > vllm_server.log 2>&1 &
+# Start the VLLM server
 #-----------------------------------------
 echo "[start_rl_training.sh] Launching VLLM server..."
 ./stop_vllm_server.sh || true
 sleep 2
-./start_vllm_server.sh "${SERVER_ARGS[@]}"
+./start_vllm_server.sh "${SERVER_ARGS[@]}" &
 SERVER_PID=$!
 
 #-----------------------------------------

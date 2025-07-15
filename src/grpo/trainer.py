@@ -26,8 +26,7 @@ Authors:
 
 Versions:
     - 15-Jul-2025 (Version 1.0): Initial Implementation and documentation.
-"""
-# Copyright 2020-2025 The HuggingFace Team. All rights reserved.
+"""# Copyright 2020-2025 The HuggingFace Team. All rights reserved.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -47,7 +46,7 @@ Versions:
 # - Added `_compute_assistant_mask` function to mask user turns for loss computation.
 ##########################################################################################
 
-# Imports 
+
 import torch
 
 _orig_load = torch.load

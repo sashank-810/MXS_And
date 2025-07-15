@@ -8,7 +8,7 @@
 #     - Sai Sandesh (saisandeshk@iisc.ac.in)
 #
 # Versions:
-#     - 13-Jul-2025 (Version 1.0): Initial commenting and documentation.
+#     - 15-Jul-2025 (Version 1.0): Initial commenting and documentation.
 
 compute_environment: LOCAL_MACHINE # Specifies the compute environment. LOCAL_MACHINE indicates a single-node setup.
 debug: false # Disables debug mode for production training.

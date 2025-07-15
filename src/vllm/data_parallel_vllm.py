@@ -29,7 +29,6 @@ import os
 import gc
 import math
 import torch
-import time, random
 from typing import List, Optional
 from multiprocess import get_context
 from multiprocess.queues import Empty
@@ -331,8 +330,6 @@ class ParallelvLLMInference:
     ):
         import os
         import gc
-
-        time.sleep(random.uniform(1, 5))
 
         os.environ["CUDA_VISIBLE_DEVICES"] = ",".join(map(str, gpu_group))
 

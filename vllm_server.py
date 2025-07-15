@@ -43,8 +43,6 @@ from config.train_rl_model import RLModelTrainingConfig
 from src.utils.utils import init_logger
 
 logger = init_logger()
-# import multiprocess
-# multiprocess.set_start_method("spawn", force=True)
 
 import warnings
 
