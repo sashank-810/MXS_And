@@ -1,0 +1,36 @@
+# DeepSpeed Configuration for training with ZeRO Stage 3 on 4 GPUs. (change the number accordingly)
+#
+# This file specifies the settings for running a distributed training job
+#   - using Hugging Face Accelerate and DeepSpeed on a single machine with 4 GPUs.
+#   - ZeRO (Zero Redundancy Optimizer) Stage 3 is used to optimize memory usage by partitioning optimizer states and gradients across the available GPUs.
+#
+# Authors:
+#     - Sai Sandesh (saisandeshk@iisc.ac.in)
+#
+# Versions:
+#     - 13-Jul-2025 (Version 1.0): Initial commenting and documentation.
+
+compute_environment: LOCAL_MACHINE # Specifies the compute environment. LOCAL_MACHINE indicates a single-node setup.
+debug: false # Disables debug mode for production training.
+deepspeed_config:
+  deepspeed_multinode_launcher: standard # The launcher to use for multi-node training. Other choices: 'deepspeed' or 'torchrun'.
+  offload_optimizer_device: none # Specifies the device to offload the optimizer states to ('cpu', 'nvme', or 'none').
+  offload_param_device: none # Specifies the device to offload the parameter states to ('cpu', 'nvme', or 'none').
+  # 'none' keeps the optimizer and parameters on the GPU.
+  zero3_init_flag: false # When enabled, allows initializing massive models that don't fit on a single GPU's memory. (stage 3)
+  zero3_save_16bit_model: true # If true, saves the model in 16-bit precision when using ZeRO Stage 3.
+  zero_stage: 3 # Specifies the ZeRO optimization stage. (Stage 2 partitions optimizer states and gradients across GPUs)
+distributed_type: DEEPSPEED # The type of distributed training to use. Other choices: 'TPU', 'MULTI_GPU', 'MULTI_CPU', 'FSDP', 'HVD'.
+downcast_bf16: 'no' # Specifies whether to downcast to bfloat16. 'no' means no downcasting.
+machine_rank: 0 # The rank of the current machine in a multi-node setup. 0 for the first/main machine.
+main_training_function: main # The name of the main function that starts the training process.
+mixed_precision: bf16 # The mixed precision mode to use ('no', 'fp16', 'bf16'). 'bf16' is often used on modern GPUs.
+num_machines: 1 # The total number of machines (nodes) participating in the training.
+num_processes: 4 # The total number of processes (GPUs) to use across all machines.
+main_process_port: 29504 
+rdzv_backend: static # The backend for rendezvous, used for process discovery in distributed training.
+same_network: true # Indicates that all machines are on the same high-speed network.
+tpu_env: [] # Environment variables for TPU training (not applicable here).
+tpu_use_cluster: false # Whether to use TPU cluster (not applicable here).
+tpu_use_sudo: false # Whether to use sudo for TPU (not applicable here).
+use_cpu: false # If true, forces training on the CPU. False to use GPUs.
