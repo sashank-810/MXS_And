@@ -72,6 +72,14 @@ Install torch for your CUDA version from https://pytorch.org/get-started/locally
   --config-name 0.5b.yaml
 ```
 
+For SFT:
+
+```bash
+accelerate launch \
+  --config_file config/deepspeed/zero2_4GPU.yaml \
+  train_sft.py --config-name 7b.yaml
+```
+
 Check logs in the vllm_server.log
 
 #### 🧩 Hard Pedagogy Mode

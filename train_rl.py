@@ -185,6 +185,7 @@ def main(cfg: RLModelTrainingConfig):
             use_experimental_shared_memory=cfg.generation.use_experimental_shared_memory,
             batch_size_reference_model=cfg.train.batch_size_ref_model,
             save_policy_to_disk_every_n_steps=cfg.train.save_policy_to_disk_every_n,
+            remove_unused_columns=True,
         ),
         train_dataset=train_dataset,
         processing_class=tokenizer,
