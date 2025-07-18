@@ -4,7 +4,9 @@ from huggingface_hub import hf_hub_download
 from transformers import AutoTokenizer, AutoModelForCausalLM, AutoConfig
 
 # --- Configuration ---
-model_weights_id = "SkolarX-Zenteiq/MathTutor-7B_v0.1" # for pure socratic guide: replace v0.1 with v0.inf
+import os 
+model_weights_id = os.path.expanduser("/home/saisandeshk/Projects/Sai/MentorX/checkpoints/1.5b/checkpoint-70")
+# model_weights_id = "SkolarX-Zenteiq/MathTutor-7B_v0.1" # for pure socratic guide: replace v0.1 with v0.inf
 tokenizer_id = "Qwen/Qwen2.5-7B-Instruct"
 device = "cuda" if torch.cuda.is_available() else "cpu"
 
