@@ -69,7 +69,7 @@ Install torch for your CUDA version from https://pytorch.org/get-started/locally
 ./start_rl_training.sh \
   --config_file config/deepspeed/zero3_4GPU.yaml \
   --num_processes 4 \
-  --config-name 0.5b.yaml
+  --config-name 1.5b.yaml
 ```
 
 For SFT:
