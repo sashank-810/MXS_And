@@ -5,9 +5,11 @@ import warnings
 from omegaconf import OmegaConf
 from hydra.core.config_store import ConfigStore
 from dotenv import load_dotenv
-
+import os 
+import sys 
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src.classroom import Classroom, JudgeDecision
-from utils.data import load_datasets
+from utils.rl_data import load_datasets
 from config.eval import EvalConfig
 from src.utils.utils import init_logger
 

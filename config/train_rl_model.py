@@ -131,6 +131,8 @@ class TeacherModelConfig:
     vllm: ModelvLLMConfig = field(default_factory=ModelvLLMConfig)
     # LoRA configuration for the teacher model.
     lora: LoraConfig = field(default_factory=LoraConfig)
+    use_openrouter: bool = False
+    use_gemini: bool = False
 
 
 @dataclass
@@ -146,6 +148,8 @@ class StudentModelConfig:
     model_name_or_path: str = "neuralmagic/Meta-Llama-3.1-8B-Instruct-FP8"
     # vLLM inference settings for the student model.
     vllm: ModelvLLMConfig = field(default_factory=ModelvLLMConfig)
+    use_openrouter: bool = False
+    use_gemini: bool = False
 
 
 @dataclass
@@ -161,6 +165,8 @@ class JudgeModelConfig:
     model_name_or_path: str = "Qwen/Qwen2.5-14B-Instruct-AWQ"
     # vLLM inference settings for the judge model.
     vllm: ModelvLLMConfig = field(default_factory=ModelvLLMConfig)
+    use_openrouter: bool = False
+    use_gemini: bool = False
 
 
 @dataclass

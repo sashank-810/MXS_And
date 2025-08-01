@@ -33,7 +33,7 @@ reward_model:
   model_name_or_path: "Answer"
 
 generation:
-  teacher_prompt_path: "prompt_templates/socractic/teacher_prompt.txt"
+  teacher_prompt_path: "prompt_templates/socratic/teacher_prompt.txt"
 
 logging:
   wandb: true
